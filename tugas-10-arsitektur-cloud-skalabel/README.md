@@ -92,8 +92,93 @@ Berdasarkan kedua skenario pengujian, diperoleh hasil bahwa:
 
 Dengan demikian, pengujian membuktikan bahwa Horizontal Scaling dapat membantu mendistribusikan beban kerja ke beberapa instance aplikasi melalui Nginx Load Balancer.
 
-2. Perbandingan hasil **Horizontal Scaling (3-4 instance kecil)** vs **Vertical Scaling (1 instance besar)** — mana yang lebih tangguh untuk skenario *thundering herd* seperti TicketGo, dan kenapa.
-3. Jelaskan **keterbatasan simulasi ini** dibanding *auto-scaling* cloud sungguhan (mis. AWS Auto Scaling Group): di sini kalian menambah instance **manual**, sedangkan cloud asli menambah/mengurangi instance **otomatis berdasarkan metrik** (CPU, jumlah request) tanpa campur tangan manusia. Jelaskan komponen apa yang dibutuhkan agar proses manual kalian bisa jadi otomatis (mis. metric collector + auto-scaler + health check).
+## 2. Perbandingan hasil **Horizontal Scaling (3-4 instance kecil)** vs **Vertical Scaling (1 instance besar)** — mana yang lebih tangguh untuk skenario *thundering herd* seperti TicketGo, dan kenapa.
+
+Pada pengujian Horizontal Scaling digunakan tiga dan empat instance aplikasi, sedangkan pada pengujian Vertical Scaling digunakan satu instance aplikasi dengan resource yang lebih besar.
+
+### 1. Hasil Pengujian Horizontal Scaling
+
+Berdasarkan hasil pengujian sebelumnya, diperoleh hasil sebagai berikut:
+
+| Indikator | 3 Instance | 4 Instance |
+|---|---:|---:|
+| Total request | 300 | 300 |
+| Request berhasil | 300 | 300 |
+| Request gagal | 0 | 0 |
+| Rata-rata latency | 59,95 ms | 61,18 ms |
+| P95 latency | 76,99 ms | 76,66 ms |
+| Throughput | 420,27 request/detik | 405,23 request/detik |
+
+Pada konfigurasi tiga instance, seluruh request berhasil diproses dengan rata-rata latency sebesar 59,95 ms dan throughput sebesar 420,27 request per detik. Sementara itu, pada konfigurasi empat instance, rata-rata latency sebesar 61,18 ms dan throughput sebesar 405,23 request per detik.
+
+### 2. Hasil Pengujian Vertical Scaling
+
+Pada pengujian Vertical Scaling digunakan satu instance aplikasi dengan kapasitas resource yang lebih besar. Seluruh 300 request diarahkan dan ditangani oleh satu instance tersebut.
+
+Hasil pengujian:
+
+| Indikator | 1 Instance Besar |
+|---|---:|
+| Total request | 300 |
+| Request berhasil | 300 |
+| Request gagal | 0 |
+| Rata-rata latency | 2.408,30 ms |
+| P95 latency | 3.075,71 ms |
+| Throughput | 11,61 request/detik |
+
+Berdasarkan hasil pengujian, seluruh 300 request berhasil diproses. Namun, rata-rata latency mencapai 2.408,30 ms dan throughput hanya sebesar 11,61 request per detik. Hal ini menunjukkan bahwa satu instance membutuhkan waktu lebih lama untuk menangani seluruh request secara bersamaan dibandingkan konfigurasi Horizontal Scaling.
+
+### 3. Analisis Perbandingan
+
+Berdasarkan hasil pengujian pada ketiga konfigurasi, terdapat perbedaan performa yang cukup signifikan antara Horizontal Scaling dan Vertical Scaling dalam menangani 300 request dengan concurrency sebanyak 30 thread. Perbedaan tersebut dapat dianalisis berdasarkan beberapa indikator berikut.
+
+**a. Distribusi Beban Request**
+
+Pada Horizontal Scaling, request didistribusikan ke beberapa instance aplikasi melalui Nginx sebagai Load Balancer. Pada konfigurasi tiga instance, setiap instance menangani 100 request atau sekitar 33,33% dari total request. Sementara itu, pada konfigurasi empat instance, setiap instance menangani 75 request atau sekitar 25% dari total request.
+
+Pembagian tersebut menunjukkan bahwa penambahan jumlah instance dapat mengurangi jumlah request yang harus ditangani oleh masing-masing instance. Dengan demikian, beban pemrosesan tidak hanya bertumpu pada satu instance aplikasi.
+
+Sebaliknya, pada Vertical Scaling seluruh 300 request ditangani oleh satu instance aplikasi. Kondisi ini menyebabkan seluruh beban pemrosesan terpusat pada satu instance meskipun kapasitas resource yang digunakan telah ditingkatkan.
+
+**b. Perbandingan Waktu Respons (Latency)**
+
+Berdasarkan hasil pengujian, Horizontal Scaling dengan tiga instance menghasilkan rata-rata latency sebesar 59,95 ms, sedangkan konfigurasi empat instance menghasilkan 61,18 ms. Kedua hasil tersebut relatif berdekatan, sehingga penambahan satu instance belum memberikan penurunan waktu respons secara signifikan.
+
+Sementara itu, Vertical Scaling menghasilkan rata-rata latency sebesar 2.408,30 ms. Nilai tersebut jauh lebih tinggi dibandingkan kedua konfigurasi Horizontal Scaling. Hal ini menunjukkan bahwa pada simulasi yang dilakukan, satu instance dengan resource lebih besar membutuhkan waktu respons yang jauh lebih lama ketika menerima seluruh request secara bersamaan.
+
+Perbedaan tersebut juga terlihat pada P95 latency. Horizontal Scaling menghasilkan P95 latency sebesar 76,99 ms pada tiga instance dan 76,66 ms pada empat instance. Sementara itu, Vertical Scaling mencapai 3.075,71 ms. Artinya, waktu respons pada sebagian besar request dalam pengujian Vertical Scaling jauh lebih tinggi dibandingkan Horizontal Scaling.
+
+**c. Perbandingan Throughput**
+
+Throughput menunjukkan jumlah request yang dapat diproses oleh sistem dalam satu detik. Pada pengujian Horizontal Scaling, konfigurasi tiga instance menghasilkan throughput sebesar 420,27 request per detik, sedangkan konfigurasi empat instance menghasilkan 405,23 request per detik.
+
+Hasil tersebut menunjukkan bahwa konfigurasi tiga instance memiliki throughput sedikit lebih tinggi dibandingkan empat instance. Meskipun penambahan instance membuat beban request per instance menjadi lebih kecil, hal tersebut tidak secara otomatis meningkatkan kemampuan pemrosesan sistem secara keseluruhan.
+
+Pada Vertical Scaling, throughput hanya mencapai 11,61 request per detik. Nilai ini jauh lebih rendah dibandingkan kedua konfigurasi Horizontal Scaling. Dengan demikian, berdasarkan hasil simulasi, pembagian beban ke beberapa instance memberikan kemampuan pemrosesan request yang lebih baik dibandingkan pemusatan seluruh request pada satu instance besar.
+
+**d. Pengaruh Penambahan Jumlah Instance**
+
+Perbandingan antara tiga dan empat instance menunjukkan bahwa penambahan jumlah instance tidak selalu menghasilkan peningkatan performa secara langsung. Pada konfigurasi empat instance, jumlah request yang diterima setiap instance berkurang dari 100 menjadi 75 request. Namun, rata-rata latency justru sedikit meningkat dari 59,95 ms menjadi 61,18 ms, sedangkan throughput menurun dari 420,27 menjadi 405,23 request per detik.
+
+Hal ini menunjukkan bahwa peningkatan jumlah instance perlu mempertimbangkan kebutuhan beban kerja dan kapasitas sistem secara keseluruhan. Penambahan instance dapat membantu membagi beban, tetapi juga menambah komponen yang harus dikelola oleh sistem. Oleh karena itu, jumlah instance yang optimal tidak selalu merupakan jumlah yang paling banyak.
+
+**e. Ketahanan terhadap Skenario Thundering Herd**
+
+Skenario *Thundering Herd* terjadi ketika banyak request masuk ke sistem dalam waktu yang berdekatan sehingga menimbulkan lonjakan beban pemrosesan. Berdasarkan hasil pengujian, Horizontal Scaling menunjukkan performa yang lebih baik karena request dapat didistribusikan ke beberapa instance melalui Nginx Load Balancer.
+
+Dengan pembagian beban tersebut, setiap instance hanya menangani sebagian dari keseluruhan request. Sebaliknya, pada Vertical Scaling seluruh request tetap bergantung pada satu instance aplikasi. Meskipun resource instance telah ditingkatkan, pemusatan beban pada satu instance masih menjadi keterbatasan dalam simulasi ini.
+
+Namun, perlu diperhatikan bahwa seluruh konfigurasi berhasil memproses 300 request tanpa kegagalan. Oleh karena itu, hasil pengujian ini lebih menunjukkan perbedaan kemampuan performa dalam menangani lonjakan request, bukan membuktikan bahwa salah satu konfigurasi memiliki toleransi kegagalan yang lebih baik.
+
+**f. Kesimpulan Perbandingan**
+
+Berdasarkan keseluruhan hasil pengujian, Horizontal Scaling menunjukkan performa yang lebih unggul dibandingkan Vertical Scaling pada simulasi TicketGo. Hal ini dibuktikan melalui rata-rata latency yang lebih rendah dan throughput yang lebih tinggi pada konfigurasi tiga maupun empat instance.
+
+Horizontal Scaling dengan tiga instance menghasilkan performa terbaik berdasarkan rata-rata latency dan throughput pada pengujian ini. Sementara itu, konfigurasi empat instance berhasil membagi beban request ke lebih banyak instance, tetapi belum menunjukkan peningkatan performa keseluruhan dibandingkan tiga instance.
+
+Dengan demikian, Horizontal Scaling lebih sesuai untuk menangani skenario *Thundering Herd* pada simulasi ini karena memungkinkan distribusi beban pemrosesan ke beberapa instance aplikasi. Meskipun demikian, pemilihan jumlah instance tetap perlu disesuaikan dengan karakteristik beban kerja dan kebutuhan sistem agar penggunaan resource menjadi lebih efektif.
+
+## 3. Jelaskan **keterbatasan simulasi ini** dibanding *auto-scaling* cloud sungguhan (mis. AWS Auto Scaling Group): di sini kalian menambah instance **manual**, sedangkan cloud asli menambah/mengurangi instance **otomatis berdasarkan metrik** (CPU, jumlah request) tanpa campur tangan manusia. Jelaskan komponen apa yang dibutuhkan agar proses manual kalian bisa jadi otomatis (mis. metric collector + auto-scaler + health check).
 
 ## Struktur Submission
 
