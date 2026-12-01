@@ -1,95 +1,61 @@
-
 """
 Tugas 10 - Load Test Sederhana
 
-Mengirim request konkuren ke Load Balancer
-dan menghitung distribusi request setiap instance.
+Mengirim banyak request konkuren ke Load Balancer (http://localhost:8080)
+dan menghitung berapa kali masing-masing instance app menangani request,
+untuk membuktikan distribusi beban.
 """
 
 import urllib.request
+import threading
 import time
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor, as_completed
 
 TARGET_URL = "http://localhost:8080/"
 TOTAL_REQUESTS = 300
 CONCURRENCY = 30
 
 hasil = Counter()
-latencies = []
+lock = threading.Lock()
 
 
 def kirim_request():
-    start = time.perf_counter()
-
+    # TODO 1: lakukan GET request ke TARGET_URL, baca body response
+    # (yang berisi INSTANCE_ID dari app/app.py), lalu update `hasil`
+    # (Counter) dengan lock supaya thread-safe.
     try:
-        with urllib.request.urlopen(TARGET_URL, timeout=10) as resp:
-            body = resp.read().decode("utf-8")
-
-            # Ekstrak ID instance dari response body
-            # Format: Ditangani oleh instance: app1
-            instance_id = body.split(":", 1)[1].strip()
-
-            if not instance_id:
-                raise ValueError("Instance ID tidak ditemukan")
-
-            latency = time.perf_counter() - start
-
-            return instance_id, latency
-
-    except Exception:
-        latency = time.perf_counter() - start
-        return "ERROR", latency
+        with urllib.request.urlopen(TARGET_URL, timeout=5) as resp:
+            body = resp.read().decode()
+            # TODO 2: ekstrak instance_id dari `body` sesuai format response
+            # yang kalian buat di app.py, lalu:
+            # with lock:
+            #     hasil[instance_id] += 1
+            pass
+    except Exception as e:
+        with lock:
+            hasil["ERROR"] += 1
 
 
 def main():
-    print(
-        f"Mengirim {TOTAL_REQUESTS} request "
-        f"dengan concurrency {CONCURRENCY} ..."
-    )
+    print(f"Mengirim {TOTAL_REQUESTS} request dengan concurrency {CONCURRENCY} ...")
+    start = time.time()
 
-    start = time.perf_counter()
+    threads = []
+    for _ in range(TOTAL_REQUESTS):
+        t = threading.Thread(target=kirim_request)
+        threads.append(t)
+        t.start()
+        # TODO 3: batasi jumlah thread aktif bersamaan sesuai CONCURRENCY
+        # (mis. dengan semaphore, atau proses batch per CONCURRENCY thread).
 
-    # Membatasi thread aktif maksimal 30
-    with ThreadPoolExecutor(max_workers=CONCURRENCY) as executor:
+    for t in threads:
+        t.join()
 
-        futures = [
-            executor.submit(kirim_request)
-            for _ in range(TOTAL_REQUESTS)
-        ]
-
-        for future in as_completed(futures):
-            instance_id, latency = future.result()
-
-            hasil[instance_id] += 1
-            latencies.append(latency)
-
-    durasi = time.perf_counter() - start
-
-    total_error = hasil.get("ERROR", 0)
-    total_sukses = TOTAL_REQUESTS - total_error
-
+    durasi = time.time() - start
     print(f"\nSelesai dalam {durasi:.2f} detik")
-    print("\nDistribusi beban per instance:")
-
+    print("Distribusi beban per instance:")
     for instance_id, jumlah in hasil.most_common():
         print(f"  {instance_id}: {jumlah} request")
-
-    print("\nStatistik pengujian:")
-    print(f"Total request  : {TOTAL_REQUESTS}")
-    print(f"Berhasil       : {total_sukses}")
-    print(f"Gagal          : {total_error}")
-    print(f"Concurrency    : {CONCURRENCY}")
-
-    if latencies:
-        sorted_latency = sorted(latencies)
-        avg_latency = sum(latencies) / len(latencies)
-        p95_index = int(0.95 * (len(sorted_latency) - 1))
-        p95_latency = sorted_latency[p95_index]
-
-        print(f"Rata-rata latency : {avg_latency * 1000:.2f} ms")
-        print(f"P95 latency       : {p95_latency * 1000:.2f} ms")
-        print(f"Throughput        : {total_sukses / durasi:.2f} request/detik")
 
 
 if __name__ == "__main__":
