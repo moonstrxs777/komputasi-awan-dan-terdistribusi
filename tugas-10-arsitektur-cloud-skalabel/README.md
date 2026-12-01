@@ -31,7 +31,67 @@ Simulasikan (di laptop, memakai Docker Compose) sebuah arsitektur dengan **Load 
 
 ## Analisis yang Wajib Ditulis di `README.md`
 
-1. Bukti distribusi beban (angka request per instance) dari load test horizontal.
+## 1.  Bukti distribusi beban (angka request per instance) dari load test horizontal.
+### A. Tujuan Pengujian
+
+Pengujian ini dilakukan untuk membuktikan bahwa Nginx sebagai Load Balancer mampu mendistribusikan request ke beberapa instance aplikasi secara merata.
+
+Pengujian dilakukan menggunakan program `load_test.py` dengan konfigurasi sebagai berikut:
+
+- Total request: 300
+- Concurrency: 30
+- Target URL: `http://localhost:8080/`
+- Load Balancer: Nginx
+- Metode pengujian: HTTP request secara bersamaan menggunakan Python ThreadPoolExecutor.
+
+Program akan mengirimkan request ke Load Balancer, kemudian membaca respons aplikasi untuk mengetahui instance yang menangani setiap request.
+
+### B. Hasil Pengujian Horizontal Scaling dengan 3 Instance
+
+Pada pengujian pertama digunakan tiga instance aplikasi, yaitu app1, app2, dan app3.
+
+Hasil distribusi request:
+
+| Instance | Jumlah Request | Persentase |
+|---|---:|---:|
+| app1 | 100 | 33,33% |
+| app2 | 100 | 33,33% |
+| app3 | 100 | 33,33% |
+| **Total** | **300** | **100%** |
+
+Berdasarkan hasil pengujian, setiap instance menerima 100 request dari total 300 request yang dikirimkan.
+
+Hal ini menunjukkan bahwa Nginx berhasil mendistribusikan request secara merata ke ketiga instance aplikasi.
+
+### C. Hasil Pengujian Horizontal Scaling dengan 4 Instance
+
+Pada pengujian kedua dilakukan penambahan satu instance aplikasi, yaitu app4. Dengan demikian, jumlah instance yang digunakan menjadi empat.
+
+Hasil distribusi request:
+
+| Instance | Jumlah Request | Persentase |
+|---|---:|---:|
+| app1 | 75 | 25% |
+| app2 | 75 | 25% |
+| app3 | 75 | 25% |
+| app4 | 75 | 25% |
+| **Total** | **300** | **100%** |
+
+Berdasarkan hasil pengujian, setiap instance menerima 75 request atau 25% dari total request yang dikirimkan.
+
+Hasil tersebut menunjukkan bahwa setelah jumlah instance ditambah menjadi empat, Nginx tetap mampu mendistribusikan request secara merata ke seluruh instance aplikasi.
+
+### D. Analisis Hasil Pengujian
+
+Berdasarkan kedua skenario pengujian, diperoleh hasil bahwa:
+
+1. Pada penggunaan tiga instance, setiap instance menangani 100 request.
+2. Pada penggunaan empat instance, setiap instance menangani 75 request.
+3. Seluruh 300 request berhasil diproses tanpa adanya request yang gagal.
+4. Penambahan jumlah instance menyebabkan beban request yang ditangani setiap instance menjadi lebih kecil.
+
+Dengan demikian, pengujian membuktikan bahwa Horizontal Scaling dapat membantu mendistribusikan beban kerja ke beberapa instance aplikasi melalui Nginx Load Balancer.
+
 2. Perbandingan hasil **Horizontal Scaling (3-4 instance kecil)** vs **Vertical Scaling (1 instance besar)** — mana yang lebih tangguh untuk skenario *thundering herd* seperti TicketGo, dan kenapa.
 3. Jelaskan **keterbatasan simulasi ini** dibanding *auto-scaling* cloud sungguhan (mis. AWS Auto Scaling Group): di sini kalian menambah instance **manual**, sedangkan cloud asli menambah/mengurangi instance **otomatis berdasarkan metrik** (CPU, jumlah request) tanpa campur tangan manusia. Jelaskan komponen apa yang dibutuhkan agar proses manual kalian bisa jadi otomatis (mis. metric collector + auto-scaler + health check).
 
