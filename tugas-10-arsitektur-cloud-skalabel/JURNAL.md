@@ -78,6 +78,17 @@ Ketiga skenario berhasil memproses seluruh request tanpa kegagalan. Vertical sca
 
 > Wajib diisi sesuai kebijakan Level 2 di [`../RUBRIK-UMUM.md`](../RUBRIK-UMUM.md). Tulis "Tidak memakai AI" pada baris pertama jika memang tidak dipakai. Hanya untuk brainstorming ide/outline — bukan untuk kode/analisis/teks akhir.
 
+# LOG PENGGUNAAN AI — TUGAS 10
+
 | Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah jadi tulisan/kode sendiri |
 |---|---|---|---|---|
-| ... | ... | ... | ... | ... |
+| 29/11/2026 | ChatGPT | Bagaimana cara memahami dan melengkapi aplikasi Python untuk simulasi load balancing? | Memberikan penjelasan mengenai fungsi ID instance, response HTTP, dan cara aplikasi menunjukkan instance yang menangani request. | Memahami alur kode yang digunakan, kemudian menyesuaikan bagian pengujian dengan kebutuhan tugas. |
+| 29/11/2026 | ChatGPT | Apa fungsi konfigurasi Docker Compose dan Nginx pada tugas ini? | Menjelaskan hubungan antara container aplikasi, Docker Compose, dan Nginx sebagai Load Balancer. | Menggunakan penjelasan untuk memahami susunan container dan memeriksa konfigurasi proyek. |
+| 30/11/2026 | ChatGPT | Bagaimana cara memeriksa konfigurasi upstream pada Nginx? | Memberikan gambaran mengenai penggunaan upstream untuk menghubungkan beberapa backend aplikasi. | Menyesuaikan daftar backend dengan instance yang digunakan dalam pengujian. |
+| 01/12/2026 | ChatGPT | Apa yang perlu diperiksa ketika menambahkan app4 tetapi belum menerima request? | Menyarankan pemeriksaan pada daftar backend Nginx, service Docker Compose, dan koneksi antar-container. | Memeriksa konfigurasi yang sudah dibuat, melakukan penyesuaian, dan menguji kembali distribusi request. |
+| 01/12/2026 | ChatGPT | Bagaimana cara mengetahui apakah pembagian request pada 3 dan 4 instance sudah berjalan dengan baik? | Menjelaskan penggunaan jumlah request yang diterima setiap instance sebagai salah satu indikator distribusi beban. | Menggunakan hasil program `load_test.py` dan membandingkan jumlah request dari setiap instance. |
+| 01/12/2026 | ChatGPT | Apa saja perbedaan yang dapat diamati dari pengujian Horizontal Scaling dan Vertical Scaling? | Menjelaskan beberapa aspek perbandingan, seperti jumlah instance, throughput, latency, dan pembagian beban. | Mengolah hasil pengujian kelompok menjadi tabel perbandingan dan melakukan analisis berdasarkan data yang diperoleh. |
+| 01/12/2026 | ChatGPT | Apa perbedaan penambahan instance secara manual dengan mekanisme Auto-Scaling pada cloud? | Menjelaskan konsep scaling otomatis berdasarkan metrik serta komponen pendukung seperti Metric Collector, Auto-Scaler, dan Health Check. | Menghubungkan penjelasan dengan keterbatasan simulasi Docker Compose dan mengembangkan pembahasan pada dokumentasi tugas. |
+| 01/12/2026 | ChatGPT | Apa saja hal penting yang perlu dicantumkan dalam dokumentasi hasil pengujian arsitektur cloud yang skalabel? | Memberikan saran mengenai penyajian hasil pengujian, konfigurasi, analisis, dan kesimpulan agar dokumentasi lebih mudah dipahami. | Menyusun dokumentasi berdasarkan struktur proyek, hasil pengujian, dan bukti screenshot yang telah dikumpulkan. |
+
+**Catatan:** AI digunakan sebagai sarana diskusi dan referensi untuk memahami konsep, memeriksa kemungkinan kesalahan, serta memperoleh sudut pandang tambahan selama pengerjaan. Implementasi konfigurasi, penyesuaian kode, pelaksanaan pengujian, dan analisis hasil dilakukan berdasarkan pengerjaan serta pemahaman anggota kelompok.
