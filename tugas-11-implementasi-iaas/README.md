@@ -35,6 +35,39 @@ docker run --rm -it foodgo-custom-vm
 ## Analisis yang Wajib Ditulis di `README.md`
 
 1. Jelaskan mengapa skenario ini termasuk **IaaS** (bukan PaaS/SaaS) — kaitkan dengan siapa yang bertanggung jawab mengelola apa (OS, runtime, aplikasi) di model IaaS.
+
+## 1. Mengapa Skenario Ini Termasuk IaaS?
+
+Skenario implementasi backup otomatis pada Tugas 11 termasuk dalam kategori **Infrastructure as a Service (IaaS)** karena pengguna memiliki kendali untuk mengelola dan mengonfigurasi lingkungan server secara mandiri. Dalam implementasi ini, Docker digunakan untuk menyimulasikan lingkungan VM Linux menggunakan Ubuntu 22.04 sebagai sistem operasi.
+
+Pengguna bertanggung jawab melakukan provisioning server melalui file `Dockerfile` dan `provision.sh`. Proses tersebut meliputi instalasi tools yang dibutuhkan, konfigurasi direktori, pengaturan cron, serta menjalankan proses backup otomatis menggunakan `rsync` setiap satu menit.
+
+Pada model IaaS, pembagian tanggung jawab antara penyedia layanan cloud dan pengguna adalah sebagai berikut:
+
+| Komponen | Penanggung Jawab |
+|---|---|
+| Hardware fisik | Penyedia Cloud |
+| Infrastruktur jaringan | Penyedia Cloud |
+| Virtualisasi / VM | Penyedia Cloud |
+| Sistem Operasi (OS) | Pengguna |
+| Instalasi dan konfigurasi runtime/tools | Pengguna |
+| Aplikasi dan script | Pengguna |
+| Data dan proses backup | Pengguna |
+
+Pada implementasi ini, pengguna mengelola lingkungan Ubuntu 22.04, memasang `cron` dan `rsync`, serta mengatur script backup agar berjalan secara otomatis. Hal tersebut menunjukkan adanya tanggung jawab pengguna dalam mengelola sistem operasi dan aplikasi yang berjalan di dalam lingkungan server.
+
+**Perbedaan dengan PaaS dan SaaS:**
+
+- **IaaS (Infrastructure as a Service):** Penyedia cloud menyediakan infrastruktur virtual, sedangkan pengguna bertanggung jawab mengelola sistem operasi, runtime, aplikasi, dan data. Contoh: AWS EC2.
+- **PaaS (Platform as a Service):** Penyedia cloud mengelola infrastruktur, sistem operasi, dan runtime. Pengguna lebih berfokus pada pengembangan serta deployment aplikasi. Contoh: Google App Engine.
+- **SaaS (Software as a Service):** Penyedia menyediakan aplikasi siap pakai, sehingga pengguna cukup menggunakan aplikasi tanpa perlu mengelola server, sistem operasi, maupun runtime. Contoh: Google Drive.
+
+**Kesimpulan:**
+
+Skenario ini dikategorikan sebagai simulasi IaaS karena pengguna melakukan konfigurasi lingkungan server secara mandiri, mulai dari penggunaan Ubuntu 22.04, instalasi tools, hingga pengaturan otomatisasi backup. Pengguna tidak hanya menggunakan aplikasi yang sudah tersedia, tetapi juga mengelola lingkungan tempat aplikasi tersebut dijalankan.
+
+Meskipun menggunakan Docker, implementasi ini tetap menggambarkan konsep pengelolaan infrastruktur secara mandiri. Namun, Docker di sini merupakan simulasi lingkungan server, bukan VM cloud sungguhan seperti AWS EC2.
+
 2. Jelaskan **perbedaan Docker container vs VM sungguhan** (isolasi kernel, overhead, use case mana yang lebih cocok untuk container vs VM) — dan kapan simulasi Docker ini **tidak cukup** merepresentasikan IaaS asli (mis. jika perusahaan butuh kernel Linux custom atau OS berbeda dari host).
 3. Estimasi kasar: jika ini benar-benar di-deploy ke VM cloud (mis. AWS EC2 t2.micro Free Tier), instance seperti apa yang dibutuhkan dan berapa biayanya jika keluar dari batas free tier?
 
