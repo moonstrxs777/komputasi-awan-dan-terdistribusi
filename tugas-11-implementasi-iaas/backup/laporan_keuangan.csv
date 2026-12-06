@@ -1,0 +1,31 @@
+id_transaksi,tanggal,keterangan,kategori,pemasukan,pengeluaran,saldo
+T001,2026-01-02,Penjualan produk,Penjualan,5000000,0,5000000
+T002,2026-01-04,Pembelian bahan baku,Operasional,0,1500000,3500000
+T003,2026-01-07,Pendapatan layanan,Jasa,2500000,0,6000000
+T004,2026-01-10,Pembayaran listrik,Operasional,0,500000,5500000
+T005,2026-01-13,Penjualan produk,Penjualan,4500000,0,10000000
+T006,2026-01-16,Pembayaran gaji,Karyawan,0,3000000,7000000
+T007,2026-01-19,Pendapatan layanan,Jasa,3500000,0,10500000
+T008,2026-01-22,Pembelian perlengkapan,Operasional,0,1000000,9500000
+T009,2026-01-25,Penjualan produk,Penjualan,6000000,0,15500000
+T010,2026-01-28,Pembayaran internet,Operasional,0,400000,15100000
+T011,2026-02-02,Penjualan produk,Penjualan,5500000,0,20600000
+T012,2026-02-05,Pembelian bahan baku,Operasional,0,2000000,18600000
+T013,2026-02-08,Pendapatan layanan,Jasa,3000000,0,21600000
+T014,2026-02-11,Pembayaran sewa tempat,Operasional,0,2500000,19100000
+T015,2026-02-14,Penjualan produk,Penjualan,7000000,0,26100000
+T016,2026-02-17,Pembayaran gaji,Karyawan,0,3500000,22600000
+T017,2026-02-20,Pendapatan layanan,Jasa,4000000,0,26600000
+T018,2026-02-23,Pembelian perlengkapan,Operasional,0,1200000,25400000
+T019,2026-02-26,Penjualan produk,Penjualan,6500000,0,31900000
+T020,2026-02-28,Biaya promosi,Marketing,0,800000,31100000
+T021,2026-03-03,Penjualan produk,Penjualan,8000000,0,39100000
+T022,2026-03-06,Pembelian bahan baku,Operasional,0,2500000,36600000
+T023,2026-03-09,Pendapatan layanan,Jasa,4500000,0,41100000
+T024,2026-03-12,Pembayaran listrik,Operasional,0,600000,40500000
+T025,2026-03-15,Penjualan produk,Penjualan,7500000,0,48000000
+T026,2026-03-18,Pembayaran gaji,Karyawan,0,4000000,44000000
+T027,2026-03-21,Pendapatan layanan,Jasa,5000000,0,49000000
+T028,2026-03-24,Pembelian perlengkapan,Operasional,0,1500000,47500000
+T029,2026-03-27,Penjualan produk,Penjualan,9000000,0,56500000
+T030,2026-03-30,Biaya pemeliharaan,Operasional,0,1000000,55500000

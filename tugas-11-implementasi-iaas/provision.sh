@@ -11,6 +11,8 @@
 set -euo pipefail
 
 LOG_FILE="/opt/provision/provision.log"
+SOURCE_DIR="/data"
+BACKUP_DIR="/backup"
 
 log() {
     echo "$(date '+%Y-%m-%d %H:%M:%S') - $1" | tee -a "$LOG_FILE"
@@ -18,33 +20,22 @@ log() {
 
 log "Provisioning dimulai - simulasi VM baru menyala"
 
-# TODO 1: implementasikan skenario otomasi yang kalian pilih di sini.
-# Contoh skenario Backup:
-#   SOURCE_DIR="/data/penting"
-#   BACKUP_DIR="/data/backup"
-#   mkdir -p "$SOURCE_DIR" "$BACKUP_DIR"
-#   cp -r "$SOURCE_DIR"/* "$BACKUP_DIR/backup-$(date +%Y%m%d-%H%M%S)/" 2>/dev/null || true
-#   log "Backup selesai ke $BACKUP_DIR"
-#
-# Contoh skenario Log Rotation:
-#   LOG_DIR="/var/log/aplikasi"
-#   find "$LOG_DIR" -type f -mtime +7 -exec rm {} \;
-#   log "Log lebih dari 7 hari dibersihkan"
-#
-# Contoh skenario Health Check:
-#   while true; do
-#     if ! curl -sf http://localhost:8000/health > /dev/null; then
-#       log "PERINGATAN: service tidak merespons!"
-#     else
-#       log "Service sehat"
-#     fi
-#     sleep 30
-#   done
+# Membuat direktori sumber dan tujuan backup
+mkdir -p "$SOURCE_DIR" "$BACKUP_DIR"
 
-log "TODO: implementasikan skenario otomasi yang dipilih kelompok"
+# Membuat jadwal backup otomatis setiap 1 menit
+cat > /etc/cron.d/backup-job <<EOF
+* * * * * root rsync -av --delete "$SOURCE_DIR/" "$BACKUP_DIR/" >> "$LOG_FILE" 2>&1
+EOF
 
-log "Provisioning selesai"
+# Mengatur permission file cron
+chmod 0644 /etc/cron.d/backup-job
 
-# Jaga container tetap hidup agar bisa diamati (hapus baris ini jika skenario
-# kalian memang dimaksudkan untuk exit setelah selesai, mis. one-shot backup).
-tail -f /dev/null
+log "Jadwal backup otomatis berhasil dibuat"
+log "Sumber backup: $SOURCE_DIR"
+log "Tujuan backup: $BACKUP_DIR"
+log "Jadwal backup: setiap 1 menit"
+
+# Menjalankan cron dalam foreground
+log "Provisioning selesai - cron mulai berjalan"
+cron -f
