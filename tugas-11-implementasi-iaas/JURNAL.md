@@ -38,6 +38,17 @@ Secara keseluruhan, sistem backup otomatis berhasil diimplementasikan dan diuji.
 
 > Wajib diisi sesuai kebijakan Level 2 di [`../RUBRIK-UMUM.md`](../RUBRIK-UMUM.md). Tulis "Tidak memakai AI" pada baris pertama jika memang tidak dipakai. Hanya untuk brainstorming ide/outline — bukan untuk kode/analisis/teks akhir.
 
+# Log Penggunaan AI — Tugas 11
+
 | Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah jadi tulisan/kode sendiri |
 |---|---|---|---|---|
-| ... | ... | ... | ... | ... |
+| 05/12/2026 | ChatGPT | Bagaimana pembagian tugas untuk proyek Implementasi IaaS yang dikerjakan oleh 3 orang? | Memberikan gambaran pembagian pekerjaan menjadi Docker & Infrastructure, Provisioning & Automation, serta Dokumentasi & Repository. | Pembagian pekerjaan ditentukan berdasarkan kebutuhan proyek dan kemampuan masing-masing anggota kelompok. |
+| 05/12/2026 | ChatGPT | Bagaimana membuat Dockerfile menggunakan Ubuntu 22.04 untuk menjalankan backup otomatis? | Penggunaan Ubuntu 22.04 sebagai base image dengan tambahan instalasi cron dan rsync. | Mengimplementasikan Dockerfile dan menyesuaikan konfigurasi dengan struktur folder proyek. |
+| 05/12/2026 | Claude | Bagaimana membuat script provision.sh untuk backup otomatis setiap 1 menit? | Memberikan contoh konfigurasi cron, penggunaan rsync, pembuatan direktori, dan pencatatan log. | Mengembangkan script `provision.sh` sesuai kebutuhan skenario backup otomatis kelompok. |
+| 06/12/2026 | Claude | Bagaimana mengatasi error saat build dan menjalankan container Docker? | Mengidentifikasi beberapa kemungkinan penyebab, seperti package yang belum sesuai, lokasi file, permission, dan format line ending. | Memeriksa konfigurasi Dockerfile dan script, kemudian melakukan perbaikan hingga container berhasil dijalankan. |
+| 06/12/2026 | ChatGPT | Bagaimana menjalankan container dan memastikan backup otomatis bekerja? | Menjelaskan penggunaan perintah Docker serta langkah pengujian cron dan hasil sinkronisasi file. | Menjalankan container, menambahkan file baru, mengubah data sumber, dan memeriksa hasil backup secara langsung. |
+| 06/12/2026 | ChatGPT | Bukti apa saja yang perlu diambil untuk menunjukkan backup otomatis berhasil? | Memberikan daftar dokumentasi yang mencakup proses build, container running, provisioning log, konfigurasi cron, dan hasil backup. | Mendokumentasikan sembilan tahapan implementasi melalui screenshot dan mengunggahnya ke folder `bukti/` di GitHub. |
+| 06/12/2026 | ChatGPT | Jelaskan konsep IaaS, perbedaan Docker Container dengan VM, serta estimasi biaya AWS EC2. | Memberikan penjelasan mengenai konsep IaaS, isolasi kernel, overhead, serta perkiraan spesifikasi dan biaya cloud. | Menyusun pembahasan berdasarkan hasil implementasi dan menyesuaikannya dengan pertanyaan analisis tugas. |
+| 06/12/2026 | ChatGPT | Bagaimana menyusun jurnal proses, README, dan mengatasi masalah Git ketika push ditolak? | Memberikan panduan penyusunan dokumentasi serta langkah pemeriksaan dan penyelesaian konflik Git. | Menyusun jurnal dan README berdasarkan hasil pengerjaan serta memperbaiki repository sebelum melakukan push ke GitHub. |
+
+**Catatan:** ChatGPT dimanfaatkan sebagai alat bantu dalam memahami materi, mencari solusi kendala teknis, dan menyusun dokumentasi. Kode disesuaikan dengan kebutuhan proyek, sedangkan proses build, pengujian container, verifikasi backup, dan pengelolaan repository dilakukan secara langsung oleh anggota kelompok.
