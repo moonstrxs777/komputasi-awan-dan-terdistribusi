@@ -2,16 +2,16 @@
 # supaya mendekati pengalaman provisioning VM (banyak tool tersedia).
 FROM ubuntu:22.04
 
-# TODO 1: install tool yang dibutuhkan script otomasi kalian.
-# Contoh (sesuaikan dengan skenario yang dipilih):
-#   RUN apt-get update && apt-get install -y cron rsync curl && rm -rf /var/lib/apt/lists/*
+# Install tool yang dibutuhkan script backup: cron (penjadwal) dan rsync (penyalin)
 RUN apt-get update && apt-get install -y cron rsync && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /opt/provision
 
+# Data sumber yang akan di-backup
+COPY data/ /opt/data/
+
 COPY provision.sh .
 RUN chmod +x provision.sh
 
-# TODO 2: tentukan entrypoint yang menjalankan provision.sh saat container start
-# (simulasi user-data script yang jalan otomatis saat VM cloud pertama kali menyala).
+# Simulasi user-data script: provision.sh jalan otomatis saat container start
 ENTRYPOINT ["./provision.sh"]
