@@ -4,10 +4,19 @@
 
 ## Factor I — Codebase
 
-**Temuan:** [apakah ada masalah terkait satu codebase/version control di sini atau di alur kerja kelompok kalian sendiri?]
+**Temuan 1:** Belum terdapat bukti penerapan satu codebase untuk berbagai lingkungan deployment 
+Berdasarkan pemeriksaan file bad_app.py, tidak ditemukan pelanggaran langsung terhadap prinsip Factor I — Codebase karena faktor ini lebih berkaitan dengan pengelolaan source code menggunakan version control dan penerapannya pada lingkungan deployment. Source code proyek telah disimpan dalam repository GitHub yang memungkinkan perubahan kode dilacak melalui riwayat commit. Namun, dalam pelaksanaan tugas ini belum terdapat bukti bahwa satu codebase telah digunakan untuk beberapa lingkungan deployment yang berbeda, seperti development, testing, dan production.
 
-**Perbaikan:** [...]
+**Temuan 2:** Pengelolaan versi source code perlu dipertahankan secara konsisten
+Source code aplikasi sebelum dan sesudah perbaikan disimpan dalam file terpisah, yaitu bad_app.py dan fixed_app.py. Pemisahan ini diperlukan untuk mempertahankan kode awal sebagai bukti audit dan menyediakan versi perbaikan tanpa menghilangkan kode sebelumnya. Kedua file tetap berada dalam repository proyek yang sama sehingga perubahan dapat dikelola melalui version control.
 
+**Perbaikan 1:** Menggunakan satu repository Git sebagai sumber utama codebase.
+Source code aplikasi dikelola dalam satu repository GitHub, yaitu komputasi-awan-dan-terdistribusi. Dengan menggunakan repository tersebut, seluruh anggota kelompok dapat mengakses dan mengembangkan source code yang sama. Perubahan kode dicatat melalui commit sehingga riwayat pengembangan dapat ditelusuri.
+
+**Perbaikan 2:** Memisahkan versi sebelum dan sesudah perbaikan tanpa membuat repository baru
+File bad_app.py dipertahankan sebagai bukti kondisi aplikasi sebelum audit, sedangkan hasil perbaikan disimpan dalam fixed_app.py. Kedua file ditempatkan dalam direktori aplikasi yang sama. Pendekatan ini menjaga keterlacakan perubahan dan memungkinkan perbandingan antara kode sebelum dan sesudah perbaikan.
+
+Dengan demikian, pengelolaan source code telah menggunakan satu repository version control. Namun, penerapan satu codebase untuk berbagai deployment masih perlu dibuktikan melalui proses deployment pada lingkungan yang berbeda.
 
 
 ## Factor II — Dependencies
@@ -23,7 +32,6 @@ Perbaikan dilakukan dengan membuat file requirements.txt pada direktori app/ unt
 
 **Perbaikan 2:** 
 Setiap package dalam requirements.txt menggunakan operator == untuk menentukan versi secara spesifik. Penguncian versi ini bertujuan menjaga konsistensi dependency ketika aplikasi dipasang pada lingkungan yang berbeda. Selain itu, dibuat virtual environment menggunakan Python venv agar dependency aplikasi terisolasi dari package pada sistem utama.
-
 
 
 ## Factor III — Config
