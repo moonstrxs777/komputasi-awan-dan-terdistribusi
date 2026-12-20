@@ -8,11 +8,23 @@
 
 **Perbaikan:** [...]
 
+
+
 ## Factor II — Dependencies
 
-**Temuan:** [dependency apa yang dipakai tapi tidak dideklarasikan/dikunci versinya?]
+**Temuan 1:** Dependency eksternal tidak dideklarasikan dalam file konfigurasi dependency
+Pada file bad_app.py, terdapat penggunaan library eksternal requests melalui perintah import requests. Library tersebut digunakan untuk mengirim HTTP request ke layanan payment gateway. Namun, dependency requests tidak dicantumkan dalam file deklarasi dependency. Kondisi ini menyebabkan aplikasi bergantung pada ketersediaan package di lingkungan sistem tempat aplikasi dijalankan.
 
-**Perbaikan:** [tunjukkan isi `requirements.txt` yang kalian buat, dengan versi terkunci]
+**Temuan 2:** Versi dependency tidak ditentukan secara eksplisit
+Pada bad_app.py, tidak terdapat informasi mengenai versi library requests yang digunakan. Tidak adanya penguncian versi dapat menyebabkan aplikasi menggunakan versi package yang berbeda ketika dijalankan pada lingkungan pengembangan dan produksi. Perbedaan versi tersebut berpotensi menimbulkan ketidakkonsistenan perilaku aplikasi maupun masalah kompatibilitas dependency.
+
+**Perbaikan 1:** 
+Perbaikan dilakukan dengan membuat file requirements.txt pada direktori app/ untuk mencantumkan seluruh package eksternal yang diperlukan aplikasi. Dengan adanya file tersebut, dependency dapat dipasang secara eksplisit tanpa mengasumsikan package sudah tersedia pada sistem. 
+
+**Perbaikan 2:** 
+Setiap package dalam requirements.txt menggunakan operator == untuk menentukan versi secara spesifik. Penguncian versi ini bertujuan menjaga konsistensi dependency ketika aplikasi dipasang pada lingkungan yang berbeda. Selain itu, dibuat virtual environment menggunakan Python venv agar dependency aplikasi terisolasi dari package pada sistem utama.
+
+
 
 ## Factor III — Config
 
