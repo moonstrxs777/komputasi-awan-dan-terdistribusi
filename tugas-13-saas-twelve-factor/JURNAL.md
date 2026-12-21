@@ -26,4 +26,8 @@
 
 | Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah jadi tulisan/kode sendiri |
 |---|---|---|---|---|
-| ... | ... | ... | ... | ... |
+| 19 Desember 2026 | ChatGPT | Bagaimana konsep dasar Factor I, II, dan III dalam Twelve-Factor App? | Memberikan gambaran mengenai prinsip codebase, dependencies, dan config. | Digunakan sebagai referensi untuk memahami materi audit. |
+| 19 Desember 2026 | ChatGPT | Bagaimana pembagian tugas audit untuk tiga anggota kelompok? | Memberikan alternatif pembagian tanggung jawab kelompok. | Disesuaikan melalui diskusi kelompok. |
+| 20 Desember 2026 | ChatGPT | Apa saja aspek yang perlu diperhatikan dalam audit aplikasi Python berdasarkan Twelve-Factor App? | Memberikan gambaran mengenai pengelolaan dependency dan konfigurasi aplikasi. | Dijadikan acuan dalam pemeriksaan source code. |
+| 20 Desember 2026 | ChatGPT | Bagaimana penerapan environment variable dan pengelolaan path yang portabel pada Python? | Memberikan referensi penggunaan os.getenv() dan pathlib.Path. | Referensi disesuaikan dengan kebutuhan dan struktur aplikasi. |
+| 21 Desember 2026 | ChatGPT | Apa saja poin penting dalam penyusunan ringkasan perubahan dan hasil audit? | Memberikan saran mengenai struktur dan poin pembahasan ringkasan audit. | Digunakan sebagai bahan penyusunan dan penyesuaian laporan berdasarkan hasil audit serta implementasi kode. |
