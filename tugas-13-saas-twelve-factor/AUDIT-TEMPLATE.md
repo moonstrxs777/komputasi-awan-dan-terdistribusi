@@ -1,6 +1,6 @@
 # Laporan Audit Twelve-Factor App — `bad_app.py`
 
-**Kelompok:** [nama kelompok]
+**Kelompok:** Petir
 
 ## Factor I — Codebase
 
@@ -81,4 +81,15 @@ Perubahan yang dilakukan dibandingkan dengan bad_app.py adalah:
 
 ## Ringkasan Perubahan di `fixed_app.py`
 
-[Daftar singkat semua perubahan dibanding `bad_app.py`]
+Berdasarkan hasil audit terhadap bad_app.py, perubahan yang dilakukan pada fixed_app.py adalah sebagai berikut:
+1. Memindahkan konfigurasi database, API key, dan endpoint payment gateway ke environment variable menggunakan os.getenv().
+2. Menambahkan validasi untuk memastikan seluruh konfigurasi wajib telah tersedia.
+3. Mengganti path log absolut dengan konfigurasi LOG_PATH yang dapat disesuaikan.
+4. Menggunakan pathlib.Path untuk pengelolaan path yang lebih portabel.
+5. Menambahkan mekanisme pembuatan direktori log secara otomatis.
+6. Mengganti pencatatan log manual dengan modul logging melalui file dan terminal.
+7. Menambahkan timeout selama 10 detik pada HTTP request.
+8. Menambahkan validasi status respons HTTP dan penanganan kesalahan menggunakan try-except.
+9. Menghapus pencetakan langsung informasi kredensial database ke terminal.
+   
+Dengan adanya perbaikan tersebut, aplikasi menjadi lebih aman, portabel, dan mudah dikonfigurasi pada lingkungan deployment yang berbeda, serta lebih sesuai dengan prinsip Twelve-Factor App.
