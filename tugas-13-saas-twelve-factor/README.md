@@ -24,6 +24,24 @@ Tanpa memberi tahu semua jawabannya (kalian yang harus menemukan), berikut kateg
 - Dependency yang diimpor tapi tidak dicantumkan versinya di manapun (atau tidak ada `requirements.txt` sama sekali).
 - Asumsi path file lokal (mis. `/Users/nama-developer/...`) yang tidak akan ada di server lain.
 
+## Ringkasan Hasil Audit
+
+Berdasarkan hasil audit terhadap aplikasi `bad_app.py` menggunakan prinsip Twelve-Factor App, ditemukan beberapa kekurangan dalam pengelolaan codebase, dependency, dan konfigurasi aplikasi. Perbaikan dilakukan untuk meningkatkan konsistensi, keamanan, dan portabilitas aplikasi pada lingkungan deployment yang berbeda.
+
+1. **Factor I — Codebase**
+
+   Pengelolaan source code dilakukan menggunakan satu repository GitHub sebagai sumber utama pengembangan aplikasi. File `bad_app.py` dan `fixed_app.py` tetap disimpan dalam repository yang sama untuk menjaga keterlacakan perubahan. Namun, penerapan satu codebase pada berbagai lingkungan deployment belum dibuktikan secara langsung.
+
+2. **Factor II — Dependencies**
+
+   Dependency eksternal dideklarasikan melalui file `requirements.txt` dengan versi yang ditentukan secara eksplisit. Penggunaan virtual environment juga diterapkan untuk menjaga isolasi dan konsistensi dependency aplikasi.
+
+3. **Factor III — Config**
+
+   Konfigurasi yang sebelumnya ditulis langsung dalam source code dipindahkan ke environment variable menggunakan `os.getenv()`. Selain itu, dilakukan validasi konfigurasi dan perbaikan pengelolaan path log agar aplikasi lebih aman, fleksibel, dan portabel.
+
+Secara keseluruhan, perbaikan yang dilakukan telah meningkatkan kesesuaian aplikasi terhadap ketiga faktor yang menjadi fokus audit. Hasil perbaikan diharapkan dapat mengurangi risiko kebocoran kredensial, ketidaksesuaian dependency, serta kendala konfigurasi ketika aplikasi dipindahkan ke lingkungan deployment yang berbeda. Namun, pengujian deployment secara langsung masih diperlukan untuk memastikan konsistensi aplikasi pada berbagai lingkungan.
+
 ## Struktur Submission
 
 ```
