@@ -10,7 +10,15 @@
   Selain itu, dilakukan peninjauan terhadap Factor I — Codebase untuk memastikan bahwa pengembangan aplikasi menggunakan satu codebase yang dikelola melalui version control dan dapat digunakan untuk beberapa lingkungan deployment.
 
 ## Proses perbaikan
-- Kendala saat membuat `fixed_app.py`: ...
+- Kendala saat membuat `fixed_app.py`:
+
+  Adapun kendala yang dihadapi saat membuat `fixed_app.py` adalah belum memahami cara memindahkan konfigurasi yang sebelumnya ditulis langsung di dalam kode menjadi environment variable, serta memastikan aplikasi tetap dapat berjalan setelah dilakukan perubahan.
+
+  Sehingga pada awalnya, terdapat kesulitan dalam menyiapkan file requirements.txt, menentukan lokasi file yang benar, dan memastikan dependency terpasang pada virtual environment yang digunakan.
+
+  Selain itu, proses pengujian juga mengalami beberapa kendala, seperti menjalankan file Python dari direktori yang tidak sesuai dan menemukan pesan kesalahan ketika environment variable wajib belum diatur.
+
+  Setelah dilakukan perbaikan dan pengujian ulang, aplikasi berhasil dijalankan menggunakan konfigurasi environment variable. Pemeriksaan sintaks menggunakan py_compile berhasil, aplikasi dapat menghasilkan log, dan pemeriksaan dependency menggunakan pip check menunjukkan bahwa tidak ditemukan dependency yang bermasalah.
 
 ## Log Penggunaan AI (Level 2)
 
