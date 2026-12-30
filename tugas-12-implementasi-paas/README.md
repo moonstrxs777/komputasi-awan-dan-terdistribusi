@@ -45,6 +45,7 @@ https://foodgopaas.pythonanywhere.com/
 https://foodgopaas.pythonanywhere.com/health
 
 Endpoint `/health` menampilkan respons JSON berupa status aplikasi dan timestamp server. Hasil pengujian menunjukkan status `ok`.
+![Health Check](bukti/8_health_check_endpoint.jpeg)
 
 ## 2. Tabel perbandingan **tanggung jawab kalian vs tanggung jawab platform** (kaitkan ke *Shared Responsibility* yang akan dibahas lebih dalam di Tugas 14).
 
