@@ -32,9 +32,53 @@ Jika kelompok kalian ingin coba platform lain (Railway, Fly.io, dll.) yang mungk
 
 ## Analisis yang Wajib Ditulis di `README.md`
 
-1. Link aplikasi yang aktif + screenshot aplikasi diakses dari browser.
-2. Tabel perbandingan **tanggung jawab kalian vs tanggung jawab platform** (kaitkan ke *Shared Responsibility* yang akan dibahas lebih dalam di Tugas 14).
-3. Apa yang terjadi jika aplikasi kalian butuh **library sistem operasi khusus** yang tidak didukung platform PaaS (mis. driver khusus) — jelaskan kapan justru IaaS/kontainer custom (Tugas 11) lebih tepat dibanding PaaS.
+## 1. Link aplikasi yang aktif + screenshot aplikasi diakses dari browser.
+
+Aplikasi FoodGo berhasil di-deploy menggunakan PythonAnywhere dan dapat diakses melalui alamat berikut:
+
+*Halaman Utama:*
+
+https://foodgopaas.pythonanywhere.com/
+
+*Health Check API:*
+
+https://foodgopaas.pythonanywhere.com/health
+
+Endpoint `/health` menampilkan respons JSON berupa status aplikasi dan timestamp server. Hasil pengujian menunjukkan status `ok`.
+
+## 2. Tabel perbandingan **tanggung jawab kalian vs tanggung jawab platform** (kaitkan ke *Shared Responsibility* yang akan dibahas lebih dalam di Tugas 14).
+
+Dalam penggunaan PaaS, tanggung jawab pengelolaan aplikasi dibagi antara pengembang dan penyedia platform. Kelompok berfokus pada pengembangan aplikasi, sedangkan PythonAnywhere mengelola infrastruktur dan lingkungan server.
+
+| Komponen | Tanggung Jawab Kelompok | Tanggung Jawab Platform PaaS |
+|---|---|---|
+| Infrastruktur server | Menggunakan layanan yang tersedia | Menyediakan dan mengelola infrastruktur server |
+| Sistem operasi | Tidak perlu menginstal sistem operasi | Mengelola dan memelihara sistem operasi |
+| Patching keamanan | Memperbarui keamanan kode dan dependency aplikasi | Melakukan patching keamanan sistem dan infrastruktur |
+| Web server | Melakukan konfigurasi WSGI | Menyediakan dan mengelola web server |
+| Konfigurasi port | Menyesuaikan konfigurasi aplikasi | Mengelola akses jaringan dan port layanan |
+| SSL/TLS (HTTPS) | Menggunakan HTTPS yang tersedia | Menyediakan sertifikat HTTPS untuk domain bawaan |
+| Runtime Python | Memilih versi Python yang sesuai | Menyediakan lingkungan runtime Python |
+| Dependency aplikasi | Menginstal Flask dan dependency lainnya | Menyediakan lingkungan untuk instalasi dependency |
+| Kode aplikasi | Mengembangkan dan memelihara aplikasi | Menyediakan lingkungan untuk menjalankan aplikasi |
+| Pengujian aplikasi | Menguji fungsi aplikasi dan endpoint `/health` | Menjaga operasional infrastruktur platform |
+
+Berdasarkan prinsip Shared Responsibility, penggunaan PaaS mengurangi beban pengelolaan infrastruktur dibandingkan IaaS. Kelompok tidak perlu mengelola sistem operasi dan web server secara langsung sehingga dapat lebih fokus pada pengembangan, konfigurasi, dan pengujian aplikasi FoodGo.
+
+## 3. Apa yang terjadi jika aplikasi kalian butuh **library sistem operasi khusus** yang tidak didukung platform PaaS (mis. driver khusus) — jelaskan kapan justru IaaS/kontainer custom (Tugas 11) lebih tepat dibanding PaaS.
+
+## 3. Keterbatasan PaaS dan Penggunaan IaaS
+
+Apabila aplikasi membutuhkan library sistem operasi atau driver khusus yang tidak didukung oleh platform PaaS, aplikasi berpotensi gagal di-deploy atau mengalami gangguan saat dijalankan. Hal ini disebabkan oleh terbatasnya akses pengembang terhadap sistem operasi dan konfigurasi server.
+
+IaaS atau custom container lebih tepat digunakan apabila aplikasi membutuhkan:
+
+- Instalasi library sistem operasi khusus.
+- Penggunaan driver yang tidak tersedia pada platform PaaS.
+- Konfigurasi sistem operasi dan lingkungan aplikasi secara khusus.
+- Kontrol yang lebih luas terhadap lingkungan server.
+
+Pada aplikasi FoodGo, penggunaan PaaS sudah cukup karena aplikasi hanya membutuhkan Python dan Flask yang didukung oleh PythonAnywhere. Namun, apabila terdapat kebutuhan sistem yang lebih kompleks, IaaS atau custom container dapat menjadi alternatif yang lebih fleksibel.
 
 ## Struktur Submission
 
