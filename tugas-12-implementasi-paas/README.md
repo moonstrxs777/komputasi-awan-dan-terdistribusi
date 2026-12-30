@@ -67,8 +67,6 @@ Berdasarkan prinsip Shared Responsibility, penggunaan PaaS mengurangi beban peng
 
 ## 3. Apa yang terjadi jika aplikasi kalian butuh **library sistem operasi khusus** yang tidak didukung platform PaaS (mis. driver khusus) — jelaskan kapan justru IaaS/kontainer custom (Tugas 11) lebih tepat dibanding PaaS.
 
-## 3. Keterbatasan PaaS dan Penggunaan IaaS
-
 Apabila aplikasi membutuhkan library sistem operasi atau driver khusus yang tidak didukung oleh platform PaaS, aplikasi berpotensi gagal di-deploy atau mengalami gangguan saat dijalankan. Hal ini disebabkan oleh terbatasnya akses pengembang terhadap sistem operasi dan konfigurasi server.
 
 IaaS atau custom container lebih tepat digunakan apabila aplikasi membutuhkan:
