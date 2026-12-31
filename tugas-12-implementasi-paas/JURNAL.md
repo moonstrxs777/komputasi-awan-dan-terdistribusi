@@ -40,4 +40,8 @@ Hasil pengujian menunjukkan bahwa halaman utama FoodGo dapat ditampilkan dengan 
 
 | Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah jadi tulisan/kode sendiri |
 |---|---|---|---|---|
-| ... | ... | ... | ... | ... |
+| 26/12/2026 | ChatGPT | Saran pembagian tugas kelompok | Pembagian tanggung jawab anggota | Acuan pembagian tugas |
+| 26/12/2026 | ChatGPT | Panduan pengujian aplikasi Flask | Tahapan pengujian lokal | Referensi testing aplikasi |
+| 30/12/2026 | ChatGPT | Panduan deployment PythonAnywhere | Konfigurasi platform PaaS | Referensi proses deployment |
+| 31/12/2026 | ChatGPT | Panduan analisis PaaS dan IaaS | Perbandingan tanggung jawab dan keterbatasan PaaS | Draf analisis berdasarkan studi kasus FoodGo |
+| 31/12/2026 | ChatGPT | Evaluasi README | Saran kelengkapan laporan | Acuan finalisasi laporan |
